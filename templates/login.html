@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GhostPaper | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            background: #f4f5fb;
+        }
+
+        .left-panel {
+            width: 55%;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #111c3d, #263c78);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 70px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 60px;
+        }
+
+        .logo span {
+            color: #a99aff;
+        }
+
+        .left-panel h2 {
+            font-size: 42px;
+            line-height: 1.25;
+            max-width: 520px;
+            margin-bottom: 20px;
+        }
+
+        .left-panel p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #d1d8f0;
+            max-width: 480px;
+        }
+
+        .features {
+            margin-top: 40px;
+            line-height: 2.5;
+            color: #e2e7ff;
+        }
+
+        .right-panel {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 410px;
+            background: white;
+            padding: 42px;
+            border-radius: 18px;
+            box-shadow: 0 12px 45px rgba(20, 30, 70, 0.10);
+        }
+
+        .container h1 {
+            color: #19264b;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #7b8298;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #343d59;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dfe3ed;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #7461dc;
+            box-shadow: 0 0 0 3px #7461dc20;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #6654d9;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #5140bd;
+            transform: translateY(-1px);
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777f95;
+        }
+
+        .register-link a {
+            color: #6654d9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a5b5;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                width: 100%;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .container {
+                padding: 32px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="left-panel">
+
+        <div class="logo">
+            Ghost<span>Paper</span>
+        </div>
+
+        <h2>Smarter Examination Management Starts Here.</h2>
+
+        <p>
+            Create, organize and manage examination papers
+            securely with your own digital question bank.
+        </p>
+
+        <div class="features">
+            ✓ Secure user authentication<br>
+            ✓ Smart question bank management<br>
+            ✓ Automatic examination generation<br>
+            ✓ Secure cloud data storage
+        </div>
+
+    </section>
+
+    <section class="right-panel">
+
+        <div class="container">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Sign in to continue to your GhostPaper account.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    Login to GhostPaper
+                </button>
+
+            </form>
+
+            <p id="message" aria-live="polite"></p>
+
+            <div class="register-link">
+                New to GhostPaper?
+                <a href="register.html">Create an account</a>
+            </div>
+
+            <div class="footer">
+                © 2026 GhostPaper. All rights reserved.
+            </div>
+
+        </div>
+
+    </section>
+
+    <script type="module" src="../static/auth.js"></script>
+
+</body>
+</html>

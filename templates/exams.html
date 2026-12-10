@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GhostPaper | Examination Paper Creation</title>
+
+    <link rel="stylesheet" href="../static/exams.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f5fb;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #202b49;
+        }
+
+        .page-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            min-height: 100vh;
+            background: #172344;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #a99aff;
+        }
+
+        .sidebar-heading {
+            color: #929dbd;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 25px 12px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            color: #dce2f5;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #354574;
+            color: white;
+        }
+
+        .sidebar-note {
+            margin-top: 60px;
+            padding: 15px;
+            background: #26365f;
+            border-radius: 10px;
+            color: #cbd4f2;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin: 0;
+            color: #19264b;
+        }
+
+        .topbar p {
+            color: #828ba3;
+            margin: 7px 0 0;
+            font-size: 14px;
+        }
+
+        #logoutButton {
+            border: none;
+            background: white;
+            color: #d34c5b;
+            padding: 11px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 3px 12px #17234410;
+        }
+
+        #logoutButton:hover {
+            background: #fff0f1;
+        }
+
+        /* INTRO */
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 22px;
+            color: #202b49;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #8991a5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 25px;
+            border: 1px solid #eceef5;
+            box-shadow: 0 4px 18px rgba(30, 40, 80, 0.045);
+        }
+
+        .panel h3 {
+            color: #202b49;
+            font-size: 19px;
+            margin: 0 0 20px;
+        }
+
+        .panel h4 {
+            color: #36415f;
+            font-size: 15px;
+            margin: 20px 0 15px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #414b66;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfe3ed;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #7461dc;
+            box-shadow: 0 0 0 3px #7461dc18;
+        }
+
+        /* SELECTION TABS */
+
+        .selection-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .selection-tabs label {
+            background: #f5f4ff;
+            padding: 13px 18px;
+            border: 1px solid #e8e4ff;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #424d6b;
+        }
+
+        .selection-tabs input {
+            accent-color: #6654d9;
+            margin-right: 8px;
+        }
+
+        /* QUESTION LISTS */
+
+        .question-list {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .question-list > div {
+            border: 1px solid #e8eaf2;
+            background: #fafaff;
+            border-radius: 9px;
+            padding: 15px;
+        }
+
+        .muted {
+            color: #8991a5;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* BUTTONS */
+
+        .primary-button {
+            background: #6654d9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .primary-button:hover {
+            background: #5140bd;
+        }
+
+        .secondary-button {
+            background: #edf0f7;
+            color: #394664;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .secondary-button:hover {
+            background: #e1e5f0;
+        }
+
+        /* SELECTED QUESTIONS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .totals {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #f5f4ff;
+            border: 1px solid #e8e4ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 22px;
+            color: #555f7b;
+            font-size: 14px;
+        }
+
+        .totals strong {
+            color: #5f4ed0;
+            font-size: 19px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .message {
+            font-size: 13px;
+            margin-top: 15px;
+            color: #4b5775;
+            overflow-wrap: anywhere;
+        }
+
+        /* SAVED EXAMS */
+
+        #savedExams {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #savedExams > div {
+            background: #fafaff;
+            border: 1px solid #e8eaf2;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .page-container {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-heading,
+            .sidebar-note {
+                display: none;
+            }
+
+            .nav-link {
+                display: inline-block;
+                margin: 3px;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 14px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .totals {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body style="visibility: hidden;">
+
+<div class="page-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Ghost<span>Paper</span>
+        </div>
+
+        <div class="sidebar-heading">Main Menu</div>
+
+        <a href="questions.html" class="nav-link">
+            Question Bank
+        </a>
+
+        <a href="exams.html" class="nav-link active">
+            Examination Papers
+        </a>
+
+        <div class="sidebar-heading">Account</div>
+
+        <a href="login.html" class="nav-link">
+            Login
+        </a>
+
+        <div class="sidebar-note">
+            Secure Examination Management System
+            <br><br>
+            Create, organize and manage your examination papers.
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Examination Dashboard</h1>
+                <p>Create and manage your examination papers.</p>
+            </div>
+
+            <button type="button" id="logoutButton">
+                Logout
+            </button>
+
+        </header>
+
+        <!-- INTRO -->
+
+        <section class="intro">
+
+            <h2>Create Examination Paper</h2>
+
+            <p>
+                Create examination papers using manual or automatic
+                question selection. Each paper contains questions
+                from one subject only.
+            </p>
+
+        </section>
+
+        <!-- EXAMINATION DETAILS -->
+
+        <section class="panel">
+
+            <h3>Examination Details</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="examTitle">Examination Name</label>
+
+                    <input type="text" id="examTitle"
+                        placeholder="Example: Internal Assessment 1"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="examSubject">Subject</label>
+
+                    <select id="examSubject" required>
+                        <option value="">Select Subject</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="examDate">Examination Date</label>
+
+                    <input type="date" id="examDate">
+                </div>
+
+                <div class="field">
+                    <label for="examDuration">Duration (minutes)</label>
+
+                    <input type="number" id="examDuration"
+                        min="1" placeholder="Example: 180" required>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUESTION SELECTION -->
+
+        <section class="panel">
+
+            <h3>Question Selection</h3>
+
+            <div class="selection-tabs">
+
+                <label>
+                    <input type="radio" name="selectionMode"
+                        value="manual" checked>
+                    Manual Selection
+                </label>
+
+                <label>
+                    <input type="radio" name="selectionMode"
+                        value="automatic">
+                    Automatic Selection
+                </label>
+
+            </div>
+
+            <!-- MANUAL SELECTION -->
+
+            <div id="manualSection">
+
+                <h4>Choose Questions Manually</h4>
+
+                <div class="field">
+                    <label for="manualTopic">Filter by Topic</label>
+
+                    <select id="manualTopic">
+                        <option value="">All Topics</option>
+                    </select>
+                </div>
+
+                <div id="manualQuestions" class="question-list">
+
+                    <p class="muted">
+                        Select a subject to view its questions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- AUTOMATIC SELECTION -->
+
+            <div id="automaticSection" class="hidden">
+
+                <h4>Automatic Question Selection</h4>
+
+                <p class="muted">
+                    The system selects questions from the chosen
+                    subject according to your criteria.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="autoTopic">Topic</label>
+
+                        <select id="autoTopic">
+                            <option value="">All Topics</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="autoDifficulty">Difficulty</label>
+
+                        <select id="autoDifficulty">
+                            <option value="">Any Difficulty</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="autoCount">Number of Questions</label>
+
+                        <input type="number" id="autoCount"
+                            min="1" step="1" placeholder="Example: 10">
+                    </div>
+
+                    <div class="field">
+                        <label for="autoMarks">Target Total Marks</label>
+
+                        <input type="number" id="autoMarks"
+                            min="0.01" step="0.01" placeholder="Optional">
+                    </div>
+
+                </div>
+
+                <button type="button" id="generateButton"
+                    class="primary-button">
+                    Generate Questions
+                </button>
+
+                <p id="autoMessage" class="message"
+                    aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+        <!-- SELECTED QUESTIONS -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <h3>Selected Questions</h3>
+
+                <button type="button" id="clearSelection"
+                    class="secondary-button">
+                    Clear Selection
+                </button>
+
+            </div>
+
+            <div id="selectedQuestions" class="question-list">
+
+                <p class="muted">
+                    No questions selected yet.
+                </p>
+
+            </div>
+
+            <div class="totals">
+
+                <span>
+                    Selected Questions:
+                    <strong id="selectedCount">0</strong>
+                </span>
+
+                <span>
+                    Total Marks:
+                    <strong id="totalMarks">0</strong>
+                </span>
+
+            </div>
+
+            <div class="actions">
+
+                <button type="button" id="saveButton"
+                    class="primary-button">
+                    Save Examination Paper
+                </button>
+
+                <button type="button" id="cancelEdit"
+                    class="secondary-button hidden">
+                    Cancel Editing
+                </button>
+
+            </div>
+
+            <p id="saveMessage" class="message"
+                aria-live="polite"></p>
+
+        </section>
+
+        <!-- SAVED EXAMINATIONS -->
+
+        <section class="panel">
+
+            <h3>Saved Examination Papers</h3>
+
+            <div id="savedExams">
+
+                <p class="muted">
+                    No examination papers saved yet.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- EXISTING EXAMINATION JAVASCRIPT -->
+
+<script type="module" src="../static/exams.js"></script>
+
+<!-- FIREBASE AUTHENTICATION AND LOGOUT -->
+
+<script type="module">
+
+    import { auth } from "../static/firebase.js";
+
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+    const logoutButton = document.getElementById("logoutButton");
+
+    onAuthStateChanged(auth, function(user) {
+
+        if (user) {
+
+            document.body.style.visibility = "visible";
+
+            console.log("GhostPaper: User authenticated.");
+
+        } else {
+
+            window.location.replace("login.html");
+
+        }
+
+    });
+
+    logoutButton.addEventListener("click", async function() {
+
+        try {
+
+            await signOut(auth);
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+
+            console.error("Logout error:", error);
+
+            alert("Unable to logout. Please try again.");
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
