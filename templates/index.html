@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Paper | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>👻 GHOST PAPER</h2>
+                <p>Secure Examination System</p>
+            </div>
+
+            <nav>
+    <a href="/" class="{{ 'active' if request.path == '/' else '' }}">
+        ▦ Dashboard
+    </a>
+
+    <a href="/questions" class="{{ 'active' if request.path == '/questions' else '' }}">
+        📚 Question Bank
+    </a>
+
+    <a href="/paper-generation" class="{{ 'active' if request.path == '/paper-generation' else '' }}">
+        📄 Paper Generation
+    </a>
+
+    <a href="/centres" class="{{ 'active' if request.path == '/centres' else '' }}">
+        🏢 Examination Centres
+    </a>
+
+    <a href="/secure-release" class="{{ 'active' if request.path == '/secure-release' else '' }}">
+        🔐 Secure Release
+    </a>
+
+    <a href="/leak-detection" class="{{ 'active' if request.path == '/leak-detection' else '' }}">
+        🛡 Leak Detection
+    </a>
+
+    <a href="/reports" class="{{ 'active' if request.path == '/reports' else '' }}">
+        📊 Reports
+    </a>
+</nav>
+
+            <div class="sidebar-bottom">
+                <p>VERTECHX 14.0</p>
+                <p>Cyber Security Project</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <button id="sidebarToggle" class="sidebar-toggle">
+    ☰
+</button>
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome to Ghost Paper Administration</p>
+                </div>
+
+<div class="dashboard-search">
+    <input
+        type="search"
+        id="dashboardSearch"
+        placeholder="Search dashboard..."
+        aria-label="Search dashboard"
+    >
+    <span>⌕</span>
+</div>
+
+<p id="searchStatus" class="search-status"></p>
+                <div class="admin-profile">
+                    <div class="dashboard-clock">
+    <div id="currentTime">00:00:00</div>
+    <div id="currentDate">Loading date...</div>
+</div>
+                    <div class="notification-wrapper">
+
+    <button class="notification-btn" id="notificationBtn" type="button">
+        🔔
+        <span class="notification-dot"></span>
+    </button>
+
+    <div class="notification-panel" id="notificationPanel" hidden>
+        <h3>Notifications</h3>
+
+        <div class="notification-item">
+            <strong>🔐 Security Update</strong>
+            <p>Secure release policy requires 3 trustee approvals.</p>
+        </div>
+
+        <div class="notification-item">
+            <strong>📚 Question Bank</strong>
+            <p>Question bank contains 3,000 questions.</p>
+        </div>
+
+        <div class="notification-item">
+            <strong>🏢 Centre Update</strong>
+            <p>500 examination centres are planned.</p>
+        </div>
+    </div>
+
+</div>
+                    <span>🛡️</span>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Admin</small>
+                    </div>
+                    <div class="profile-dropdown">
+    <button id="profileBtn" class="profile-btn">
+        ⚙
+    </button>
+
+    <div id="profileMenu" class="profile-menu" hidden>
+        <h3>Administrator</h3>
+        <p>System Admin</p>
+        <hr>
+        <a href="#">My Profile</a>
+        <a href="#">Settings</a>
+        <a href="#">Logout</a>
+    </div>
+</div>
+                </div>
+            </header>
+
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <p>Total Questions</p>
+                    <h2>3,000</h2>
+                    <span>Across 10 topics</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <p>Examination Centres</p>
+                    <h2>500</h2>
+                    <span>Registered centres</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🧑‍🏫</div>
+                    <p>Question Setters</p>
+                    <h2>40</h2>
+                    <span>Authorized setters</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔐</div>
+                    <p>Trustees</p>
+                    <h2>5</h2>
+                    <span>3 approvals required</span>
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-section">
+
+                <h2>Quick Actions</h2>
+
+                <div class="action-grid">
+
+                    <div class="action-card">
+                        <h3>📚 Question Bank</h3>///////////////////////////////////////////////////////////////
+                        <p>Manage and organize examination questions.</p>
+                        <a href="/questions" class="action-button">
+    Manage Questions
+</a>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>📄 Generate Paper</h3>
+                        <p>Create balanced examination papers.</p>
+                        <a href="/paper-generation" class="action-button">
+    Generate Paper
+</a>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>🔐 Secure Release</h3>
+                        <p>Control examination paper access.</p>
+                        <button>Manage Release</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>🛡 Leak Detection</h3>
+                        <p>Investigate suspicious leaked papers.</p>
+                        <button>Investigate</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY STATUS -->
+            <section class="security-section">
+
+                <h2>Security Overview</h2>
+
+                <div class="security-card">
+                    <div>
+                        <h3>Examination Security</h3>
+                        <p>Trustee-based controlled release system</p>
+                    </div>
+
+                    <span class="status">System Ready</span>
+                </div>
+
+            </section>
+<!-- SYSTEM STATUS SECTION -->
+
+<section class="system-status">
+
+    <h2>System Status</h2>
+
+    <div class="status-grid">
+
+        <div class="status-box">
+            <h3>Offline Centre Coverage</h3>
+            <h2>20%</h2>
+            <p>100 of 500 centres planned for offline operation</p>
+        </div>
+
+        <div class="status-box">
+            <h3>Trustee Authorization</h3>
+            <h2>3 / 5</h2>
+            <p>Minimum approvals required for release</p>
+        </div>
+
+        <div class="status-box">
+            <h3>Offline Release Payload</h3>
+            <h2>200 Bytes</h2>
+            <p>Maximum permitted payload</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RECENT ACTIVITY SECTION -->
+
+<section class="activity-section">
+
+    <h2>Recent Activity</h2>
+
+    <div class="activity-card">
+
+        <div class="activity-item">
+            <span>📚</span>
+            <div>
+                <h3>Question Bank</h3>
+                <p>Question bank contains 3,000 questions.</p>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <span>🏢</span>
+            <div>
+                <h3>Examination Centres</h3>
+                <p>500 centres configured in the system plan.</p>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <span>🔐</span>
+            <div>
+                <h3>Secure Release Policy</h3>
+                <p>3 out of 5 trustee approvals required.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="activity-note">
+        These are project configuration summaries, not live activity logs.
+    </p>
+
+</section>
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
