@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GhostPaper | Secure Release</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #080b1b;
+            color: #f5f6ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #8b9cff;
+        }
+
+        .card {
+            background: #121831;
+            border: 1px solid #293354;
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .note {
+            color: #aab4d4;
+            line-height: 1.7;
+        }
+
+        .back {
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #6678ff;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            color: #cbd3ff;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #35416a;
+            border-radius: 8px;
+            background: #1b2544;
+            color: white;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 7px;
+            background: #6678ff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #5062e8;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .danger-button {
+            background: #c7465b;
+        }
+
+        .danger-button:hover {
+            background: #a83246;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #aab4d4;
+        }
+
+        .message.success {
+            color: #75e0a0;
+        }
+
+        .message.error {
+            color: #ff8585;
+        }
+
+        .release-record {
+            background: #1b2544;
+            border: 1px solid #35416a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .release-record h3 {
+            color: #a9b5ff;
+        }
+
+        .release-record p {
+            color: #c6cee9;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .release-status {
+            font-weight: bold;
+        }
+
+        .release-status.scheduled {
+            color: #ffd77a;
+        }
+
+        .release-status.released {
+            color: #75e0a0;
+        }
+
+        .release-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .release-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .release-step {
+            background: #1b2544;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .number {
+            display: inline-flex;
+            width: 35px;
+            height: 35px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #6678ff;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Secure Release</h1>
+            <p class="note">
+                Controlled examination paper release management
+            </p>
+        </div>
+
+        <a href="dashboard.html" class="back">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Release Workflow</h2>
+
+        <p class="note">
+            Schedule examination paper releases for registered
+            and active examination centres.
+        </p>
+
+        <div class="release-flow">
+
+            <div class="release-step">
+                <span class="number">1</span>
+                <h3>Prepare</h3>
+                <p class="note">Select an examination paper.</p>
+            </div>
+
+            <div class="release-step">
+                <span class="number">2</span>
+                <h3>Authorize</h3>
+                <p class="note">Select an active examination centre.</p>
+            </div>
+
+            <div class="release-step">
+                <span class="number">3</span>
+                <h3>Schedule</h3>
+                <p class="note">Set the release date and time.</p>
+            </div>
+
+            <div class="release-step">
+                <span class="number">4</span>
+                <h3>Monitor</h3>
+                <p class="note">Track the release status.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Schedule Examination Release</h2>
+
+        <form id="releaseForm">
+
+            <input type="hidden" id="releaseId">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="releaseExam">
+                        Examination Paper
+                    </label>
+
+                    <select id="releaseExam" required>
+                        <option value="">Loading examinations...</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="releaseCentre">
+                        Examination Centre
+                    </label>
+
+                    <select id="releaseCentre" required>
+                        <option value="">Loading centres...</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="releaseDate">
+                        Release Date
+                    </label>
+
+                    <input type="date" id="releaseDate" required>
+                </div>
+
+                <div class="field">
+                    <label for="releaseTime">
+                        Release Time
+                    </label>
+
+                    <input type="time" id="releaseTime" required>
+                </div>
+
+            </div>
+
+            <div class="field" style="margin-top:20px;">
+                <label for="releaseNotes">
+                    Additional Instructions
+                </label>
+
+                <textarea
+                    id="releaseNotes"
+                    placeholder="Enter release instructions..."
+                ></textarea>
+            </div>
+
+            <button type="submit" id="releaseSubmitButton">
+                Schedule Release
+            </button>
+
+            <button
+                type="button"
+                id="cancelReleaseEdit"
+                class="danger-button hidden">
+                Cancel Editing
+            </button>
+
+            <p id="releaseMessage" class="message"></p>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Release History</h2>
+
+        <p class="note">
+            View scheduled examination releases and their recorded status.
+        </p>
+
+        <div id="releaseList">
+            <p class="note">Loading release records...</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Security Information</h2>
+
+        <p class="note">
+            This module currently stores release schedules and
+            administrator-recorded release status in Firebase Firestore.
+            Marking a paper as released does not itself transmit the
+            examination paper to a centre.
+        </p>
+
+    </div>
+
+</div>
+
+<script type="module" src="../static/secure-release.js"></script>
+
+</body>
+</html>
